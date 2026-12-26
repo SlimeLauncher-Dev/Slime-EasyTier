@@ -1,0 +1,30 @@
+--- a/easytier/Cargo.toml
++++ b/easytier/Cargo.toml
+@@ -244,7 +244,7 @@
+ [target.'cfg(all(windows, any(target_arch = "x86_64", target_arch = "x86")))'.dependencies]
+ windivert = { git = "https://github.com/EasyTier/windivert-rust.git", rev = "3279353956cfe53408d6085f6caf3909a4253582", features = [
+     "static",
+-] }
++], optional = true }
+ 
+ [target.'cfg(windows)'.dependencies]
+ windows = { workspace = true, features = [
+@@ -295,9 +295,7 @@
+ cfg_aliases = "0.2.2"
+ globwalk = "0.9.1"
+ regex = "1"
+-thunk-rs = { workspace = true, features = [
+-    "win7",
+-] }
++thunk-rs = { workspace = true }
+ 
+ 
+ [dev-dependencies]
+@@ -421,6 +419,7 @@
+ faketcp = [
+     "dep:flume",
+     "dep:pnet_datalink",
++    "dep:windivert",
+     "dep:smoltcp",
+     "easytier-proto/faketcp",
+ ]
